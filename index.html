@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NayePankh Foundation is a UP Government registered NGO and one of India's largest student-led organisations. We uplift underprivileged communities through education, health, and emergency support.">
+  <title>NayePankh Foundation | UP Govt. | 80G & 12A Registered NGO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══ CHATBOT CONTAINER ═══ -->
+<div id="chatbotContainer">
+  <!-- Chat Button (floating) - positioned above dark mode toggle -->
+  <button id="chatToggle" class="chat-toggle" aria-label="Chat with us">
+    <i class="fas fa-comment-dots"></i>
+    <span class="chat-badge">1</span>
+  </button>
+
+  <!-- Chat Window -->
+  <div id="chatWindow" class="chat-window">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">
+          <i class="fas fa-robot"></i>
+        </div>
+        <div>
+          <h3>NayePankh Assistant</h3>
+          <p>Online • Ask me anything!</p>
+        </div>
+      </div>
+      <button id="chatClose" class="chat-close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-content">
+          👋 Hi there! I'm the NayePankh AI assistant. Ask me about donations, volunteering, our work, or anything else!
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-wrap">
+      <input type="text" id="chatInput" placeholder="Type your message..." class="chat-input">
+      <button id="chatSend" class="chat-send">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+    <i class="fas fa-moon"></i>
+  </button>
+
+
+  <!-- Back to Top -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <img src="images/logo.jpg" alt="NayePankh Foundation" style="height:100px;width:auto;object-fit:contain;">
+        <div class="logo-text">
+          <strong>NayePankh Foundation</strong>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a href="#join">Join Us</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="btn-donate-nav" id="donateNavBtn">
+          <i class="fas fa-heart"></i> Donate
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" class="mobile-link">Home</a>
+    <a href="#about" class="mobile-link">About Us</a>
+    <a href="#certificates" class="mobile-link">Certificates</a>
+    <a href="#media" class="mobile-link">Media</a>
+    <a href="#join" class="mobile-link">Join Us</a>
+    <button class="btn-donate-nav" id="donateNavMobile">
+      <i class="fas fa-heart"></i> Donate Now
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <i class="fas fa-shield-halved"></i>
+          UP Govt. Registered &nbsp;·&nbsp; 80G &amp; 12A Certified
+        </div>
+        <h1 class="hero-title">
+          It's that easy to bring a<br>
+          <span class="accent">Smile</span> on Their Faces
+        </h1>
+        <p class="hero-sub">
+          We don't ask for much — just help us with what you can. Be it money, skill, or your time. Together, we can revolutionise society.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="donateBtn">
+            <i class="fas fa-heart"></i> Donate Now
+          </button>
+          <a href="#join" class="btn btn-outline">
+            <i class="fas fa-users"></i> Volunteer with Us
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-badge"><i class="fas fa-check-circle"></i> Tax exempt under 80G</div>
+          <div class="trust-divider"></div>
+          <div class="trust-badge"><i class="fas fa-check-circle"></i> Student-led NGO</div>
+          <div class="trust-divider"></div>
+          <div class="trust-badge"><i class="fas fa-check-circle"></i> 2 Lakh+ lives impacted</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ STATS ══════════════════════════════ -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-num" data-target="200000" data-suffix="+">0</div>
+          <div class="stat-label">Lives Impacted</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.1s">
+          <div class="stat-num" data-target="5" data-suffix="+">0</div>
+          <div class="stat-label">Cities Active</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.2s">
+          <div class="stat-num" data-target="500" data-suffix="+">0</div>
+          <div class="stat-label">Active Volunteers</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.3s">
+          <div class="stat-num" data-target="25" data-suffix="+">0</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ ABOUT ══════════════════════════════ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal-left">
+          <div class="section-label">About Us</div>
+          <h2 class="section-title">Think global,<br><span class="accent">Act local.</span></h2>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:4px;">
+            NayePankh Foundation is one of India's largest <strong>student-led NGOs</strong>, with operations in Kanpur, Ghaziabad, and several other cities. We channel the energy of young changemakers toward uplifting underprivileged communities.
+          </p>
+          <ul class="about-bullets">
+            <li>
+              <div class="bullet-icon"><i class="fas fa-landmark"></i></div>
+              <div>
+                <strong>UP Government Registered NGO</strong>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Officially recognised by the Uttar Pradesh government</p>
+              </div>
+            </li>
+            <li>
+              <div class="bullet-icon"><i class="fas fa-file-invoice"></i></div>
+              <div>
+                <strong>80G &amp; 12A Certified</strong>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Your donations are 100% tax-exempt under Indian IT Act</p>
+              </div>
+            </li>
+            <li>
+              <div class="bullet-icon"><i class="fas fa-hands-holding-child"></i></div>
+              <div>
+                <strong>Holistic Community Support</strong>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">Education, health, food, sanitary products & crisis relief</p>
+              </div>
+            </li>
+          </ul>
+
+        </div>
+
+        <div class="reveal-right">
+          <div class="about-quote">
+            <blockquote>
+              "Service to mankind is the service to God. If we all do something, then together there is no problem that we cannot solve!"
+            </blockquote>
+            <cite>
+              <div class="cite-dot">PS</div>
+              <div>
+                <strong style="display:block;color:var(--text);">Prashant Shukla</strong>
+                Founder &amp; President, NayePankh Foundation
+              </div>
+            </cite>
+          </div>
+
+          <!-- Contact card -->
+          <div style="margin-top:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;">
+            <h4 style="font-size:0.95rem;font-weight:700;margin-bottom:16px;">Get in Touch</h4>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <a href="mailto:contact@nayepankh.com" style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:var(--text-muted);transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'">
+                <i class="fas fa-envelope" style="color:var(--accent);width:16px;"></i>
+                contact@nayepankh.com
+              </a>
+              <a href="tel:+918318500748" style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:var(--text-muted);transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'">
+                <i class="fas fa-phone" style="color:var(--accent);width:16px;"></i>
+                +91 8318500748
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Focus areas – full width below the grid -->
+      <div class="focus-cards focus-cards-full reveal" style="margin-top:48px;">
+        <div class="focus-card" style="transition-delay:0.1s">
+          <i class="fas fa-book-open"></i>
+          <h4>Education</h4>
+          <p>Free tutoring &amp; learning kits</p>
+        </div>
+        <div class="focus-card" style="transition-delay:0.2s">
+          <i class="fas fa-heart-pulse"></i>
+          <h4>Health</h4>
+          <p>Medical camps &amp; hygiene drives</p>
+        </div>
+        <div class="focus-card" style="transition-delay:0.3s">
+          <i class="fas fa-wheat-awn"></i>
+          <h4>Food</h4>
+          <p>Free meals &amp; ration support</p>
+        </div>
+        <div class="focus-card" style="transition-delay:0.4s">
+          <i class="fas fa-life-ring"></i>
+          <h4>Emergency</h4>
+          <p>Crisis relief &amp; disaster aid</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ CERTIFICATES ══════════════════════ -->
+  <section id="certificates" class="section section-alt">
+    <div class="container">
+      <div class="section-label reveal">Verified &amp; Trusted</div>
+      <h2 class="section-title reveal">Our <span class="accent">Certifications</span></h2>
+      <p class="section-sub reveal">
+        Recognised by the government and certified for tax exemption — your trust in us is well-founded.
+      </p>
+
+      <div class="certs-scroll" id="certsScroll">
+        <div class="cert-card" data-img="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1244,fit=crop/YKbL494Mv8Ip3qgy/80g-YX429rXBwRhPoXMl.png">
+          <div class="cert-img-wrap">
+            <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1244,fit=crop/YKbL494Mv8Ip3qgy/80g-YX429rXBwRhPoXMl.png" alt="80G Certificate" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+          </div>
+          <div class="cert-body">
+            <h4>80G Certificate</h4>
+            <p>Income Tax Exemption – Donations eligible for tax deduction</p>
+          </div>
+        </div>
+
+        <div class="cert-card" data-img="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1244,fit=crop/YKbL494Mv8Ip3qgy/12a-YD0r5NDqyJSZVE5b.png">
+          <div class="cert-img-wrap">
+            <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1244,fit=crop/YKbL494Mv8Ip3qgy/12a-YD0r5NDqyJSZVE5b.png" alt="12A Certificate" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+          </div>
+          <div class="cert-body">
+            <h4>12A Registration</h4>
+            <p>Income Tax Act registration – confirms non-profit status</p>
+          </div>
+        </div>
+
+        <div class="cert-card" data-img="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1244,fit=crop/YKbL494Mv8Ip3qgy/society-AE0Ex6MNpMHg9VRg.png">
+          <div class="cert-img-wrap">
+            <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=1244,fit=crop/YKbL494Mv8Ip3qgy/society-AE0Ex6MNpMHg9VRg.png" alt="UP Govt. Registration" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+          </div>
+          <div class="cert-body">
+            <h4>UP Govt. Registration</h4>
+            <p>Officially registered under the Government of Uttar Pradesh</p>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px;">
+        <i class="fas fa-hand-pointer"></i> Click any certificate to zoom
+      </p>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+      <img src="" id="lightboxImg" alt="Certificate enlarged">
+    </div>
+  </div>
+
+
+<!-- ══════════════════════════════ GALLERY ══════════════════════ -->
+<section id="gallery" class="section section-alt">
+  <div class="container">
+    <div class="section-label reveal">Making an Impact</div>
+    <h2 class="section-title reveal">Our <span class="accent">Impact</span></h2>
+    <p class="section-sub reveal">
+      Every smile and every happy tear shed is fueled by your contribution.
+    </p>
+
+    <!-- Gallery grid - images will be loaded here by JavaScript -->
+    <div id="impactGalleryGrid" class="gallery-grid">
+      <!-- Loading state will be shown by JS -->
+    </div>
+    
+    <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px;">
+      <i class="fas fa-hand-pointer"></i> Click any image to zoom
+    </p>
+  </div>
+</section>
+
+  <!-- ══════════════════════════════ MEDIA ══════════════════════════════ -->
+  <section id="media" class="section">
+    <div class="container">
+      <div class="section-label reveal">In the News</div>
+      <h2 class="section-title reveal">Media <span class="accent">Coverage</span></h2>
+      <p class="section-sub reveal">NayePankh Foundation's work has been recognised by leading Indian publications.</p>
+
+      <div class="media-grid">
+        <div class="media-card reveal" data-img="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1488,fit=crop/YKbL494Mv8Ip3qgy/media-AR0ezRyVXqSaNNg2.jpeg">
+          <div class="media-img">
+            <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1488,fit=crop/YKbL494Mv8Ip3qgy/media-AR0ezRyVXqSaNNg2.jpeg" loading="lazy">
+            <span class="media-source-badge">Times of India</span>
+          </div>
+          <div class="media-body">
+            <h4>Foundation distributes essentials to 500+ families</h4>
+            <div class="media-meta"><i class="fas fa-calendar-days"></i> March 2024</div>
+          </div>
+        </div>
+
+        <div class="media-card reveal" style="transition-delay:0.1s" data-img="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1488,fit=crop/YKbL494Mv8Ip3qgy/media-AR0ezRyVXqSaNNg2.jpeg">
+          <div class="media-img">
+            <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1488,fit=crop/YKbL494Mv8Ip3qgy/media-AR0ezRyVXqSaNNg2.jpeg" alt="Hindustan Times coverage" loading="lazy">
+            <span class="media-source-badge">Hindustan Times</span>
+          </div>
+          <div class="media-body">
+            <h4>Student volunteers run education camps in Kanpur slums</h4>
+            <div class="media-meta"><i class="fas fa-calendar-days"></i> January 2024</div>
+          </div>
+        </div>
+
+        <div class="media-card reveal" style="transition-delay:0.2s" data-img="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1488,fit=crop/YKbL494Mv8Ip3qgy/media-AR0ezRyVXqSaNNg2.jpeg">
+          <div class="media-img">
+            <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=1488,fit=crop/YKbL494Mv8Ip3qgy/media-AR0ezRyVXqSaNNg2.jpeg" alt="Amar Ujala coverage" loading="lazy">
+            <span class="media-source-badge">Amar Ujala</span>
+          </div>
+          <div class="media-body">
+            <h4>NayePankh reaches 2 lakh lives across UP cities</h4>
+            <div class="media-meta"><i class="fas fa-calendar-days"></i> December 2023</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ JOIN ══════════════════════════════ -->
+  <section id="join" class="section section-alt">
+    <div class="container">
+      <div class="section-label reveal">Make a Difference</div>
+      <h2 class="section-title reveal">Join Our <span class="accent">Team</span></h2>
+      <p class="section-sub reveal">
+        Join thousands of students and professionals who dedicate a few hours each week to create real change.
+      </p>
+
+      <div class="join-grid">
+        <div class="reveal-left">
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:6px;">Why volunteer with us?</h3>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:4px;">Flexible hours, real impact, and credentials that matter.</p>
+          <div class="perks">
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fas fa-certificate"></i></div>
+              <div class="perk-text">
+                <strong>Volunteer Certificate</strong>
+                <span>Official certificate on completing your tenure</span>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fas fa-envelope-open-text"></i></div>
+              <div class="perk-text">
+                <strong>Letter of Recommendation</strong>
+                <span>Strong LOR signed by the Founder for top contributors</span>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fas fa-users"></i></div>
+              <div class="perk-text">
+                <strong>Network of Changemakers</strong>
+                <span>Connect with 500+ students &amp; professionals</span>
+              </div>
+            </div>
+            <div class="perk-item">
+              <div class="perk-icon"><i class="fas fa-clock"></i></div>
+              <div class="perk-text">
+                <strong>Flexible Commitment</strong>
+                <span>As little as 2–4 hours per week — fully remote options</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="vol-form">
+            <h3>Apply to Volunteer</h3>
+            <div id="volunteerFormWrap">
+              <form id="volunteerForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="vName">Full Name *</label>
+                    <input type="text" id="vName" placeholder="Riya Sharma" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="vEmail">Email *</label>
+                    <input type="email" id="vEmail" placeholder="riya@example.com" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="vCity">City *</label>
+                    <input type="text" id="vCity" placeholder="Kanpur" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="vPhone">Phone *</label>
+                    <input type="tel" id="vPhone" placeholder="+91 1234567890" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="vRole">I want to contribute as *</label>
+                  <select id="vRole" required>
+                    <option value="">Select a role...</option>
+                    <option>Educator / Tutor</option>
+                    <option>Event Organizer</option>
+                    <option>Fundraiser</option>
+                    <option>Social Media Manager</option>
+                    <option>Healthcare Volunteer</option>
+                    <option>Content Creator</option>
+                  </select>
+                </div>
+                <button type="submit" class="form-submit">
+                  Join Now &nbsp;<i class="fas fa-arrow-right"></i>
+                </button>
+              </form>
+            </div>
+            <div class="form-success" id="formSuccess">
+              <i class="fas fa-circle-check"></i>
+              <h4>Welcome to the team! 🎉</h4>
+              <p>Thank you for joining NayePankh Foundation. Our team will reach out within 48 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ CONTACT STRIP ══════════════════════ -->
+  <div class="contact-strip">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <h3>Ready to make a difference?</h3>
+          <p>Every rupee, every hour, every skill — it all matters.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:contact@nayepankh.com" class="contact-link">
+            <i class="fas fa-envelope"></i> contact@nayepankh.com
+          </a>
+          <a href="tel:+918318500748" class="contact-link">
+            <i class="fas fa-phone"></i> +91 8318500748
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="images/logo.jpg" alt="NayePankh Foundation" style="height:80px;width:auto;object-fit:contain;">
+            <div class="logo-text">
+              <strong>NayePankh Foundation</strong>
+            </div>
+          </div>
+          <p>Uplifting underprivileged communities across India through education, health, and emergency support.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#media">Media</a>
+          <a href="#join">Join Us</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="https://nayepankh.com/terms-and-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+          <a href="https://nayepankh.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+          <a href="https://nayepankh.com/cancellation-and-refund" target="_blank" rel="noopener">Refund Policy</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-row">
+            <a class="social-btn" href="https://www.instagram.com/nayepankhfoundation" target="_blank" rel="noopener" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a class="social-btn" href="https://www.linkedin.com/company/nayepankh" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a class="social-btn" href="https://www.facebook.com/nayepankhfoundation" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a class="social-btn" href="https://www.youtube.com/@nayepankhfoundation" target="_blank" rel="noopener" aria-label="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a class="social-btn" href="https://www.twitter.com/nayepankh" target="_blank" rel="noopener" aria-label="Twitter/X">
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 NayePankh Foundation. All rights reserved.</p>
+        <p>Made with <i class="fas fa-heart" style="color:var(--accent)"></i> for a better India</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

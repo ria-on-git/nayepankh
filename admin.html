@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | NayePankh Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #e8681a;
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* ── Login ── */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--shadow);
+    }
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .login-logo .icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+    }
+    .login-logo span { font-weight: 700; font-size: 1rem; }
+    .login-logo small { display: block; color: var(--text-muted); font-size: 0.75rem; font-weight: 400; }
+    .login-card h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+    .login-card p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 28px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 0.92rem; font-family: inherit;
+      background: var(--bg); color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .field input:focus { outline: none; border-color: var(--accent); }
+    .btn-primary {
+      width: 100%; padding: 13px;
+      background: var(--accent); color: #fff; border: none;
+      border-radius: 8px; font-size: 0.95rem; font-weight: 700;
+      font-family: inherit; cursor: pointer; transition: opacity 0.2s;
+      margin-top: 4px;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .login-error {
+      color: #ef4444; font-size: 0.82rem;
+      margin-top: 12px; text-align: center; display: none;
+    }
+
+    /* ── Dashboard layout ── */
+    .dashboard { display: none; min-height: 100vh; }
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-left .icon {
+      width: 34px; height: 34px; background: var(--accent); color: #fff;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+    }
+    .topbar-left span { font-weight: 700; font-size: 0.95rem; }
+    .topbar-left small { color: var(--text-muted); font-size: 0.75rem; }
+    .btn-logout {
+      padding: 8px 16px; border: 1.5px solid var(--border);
+      border-radius: 8px; background: none; font-family: inherit;
+      font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+      cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+    }
+    .btn-logout:hover { border-color: #ef4444; color: #ef4444; }
+
+    .dash-body { padding: 32px; max-width: 1100px; margin: 0 auto; }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex; gap: 4px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px;
+      margin-bottom: 32px; width: fit-content;
+    }
+    .tab-btn {
+      padding: 9px 20px; border: none; border-radius: 7px;
+      background: none; font-family: inherit; font-size: 0.88rem;
+      font-weight: 600; color: var(--text-muted); cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center; gap: 7px;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .tab-btn:not(.active):hover { background: var(--bg); color: var(--text); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── Stats row ── */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 24px;
+    }
+    .stat-card .label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-card .value { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin: 4px 0 2px; }
+    .stat-card .sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .section-header h2 { font-size: 1rem; font-weight: 700; }
+    .btn-action {
+      padding: 9px 18px; background: var(--accent); color: #fff;
+      border: none; border-radius: 8px; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 7px; transition: opacity 0.2s;
+    }
+    .btn-action:hover { opacity: 0.9; }
+
+    /* ── Table ── */
+    .table-wrap {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    thead { background: var(--bg); }
+    th {
+      text-align: left; padding: 12px 16px;
+      font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg); }
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 10px;
+      border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+    }
+    .badge-green { background: #dcfce7; color: #16a34a; }
+    .badge-blue { background: #dbeafe; color: #2563eb; }
+    .badge-orange { background: #ffedd5; color: #ea580c; }
+    .empty-state {
+      text-align: center; padding: 48px; color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .empty-state i { font-size: 2rem; margin-bottom: 12px; display: block; opacity: 0.3; }
+
+    /* ── Gallery grid ── */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px; margin-top: 16px;
+    }
+    .gallery-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; position: relative;
+    }
+    .gallery-item img { width: 100%; height: 160px; object-fit: cover; display: block; }
+    .gallery-item-info { padding: 10px 12px; }
+    .gallery-item-info p { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gallery-item-info span { font-size: 0.72rem; color: var(--accent); font-weight: 600; }
+    .btn-delete {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(0,0,0,0.6); color: #fff; border: none;
+      border-radius: 6px; width: 28px; height: 28px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; opacity: 0; transition: opacity 0.2s;
+    }
+    .gallery-item:hover .btn-delete { opacity: 1; }
+
+    /* ── Upload modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100; padding: 24px; display: none;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--bg-card); border-radius: var(--radius);
+      padding: 32px; width: 100%; max-width: 440px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; }
+    .upload-zone {
+      border: 2px dashed var(--border); border-radius: 10px;
+      padding: 32px; text-align: center; cursor: pointer;
+      transition: border-color 0.2s; margin-bottom: 16px;
+    }
+    .upload-zone:hover { border-color: var(--accent); }
+    .upload-zone i { font-size: 1.8rem; color: var(--text-muted); margin-bottom: 8px; display: block; }
+    .upload-zone p { font-size: 0.85rem; color: var(--text-muted); }
+    .upload-zone p span { color: var(--accent); font-weight: 600; }
+    #fileInput { display: none; }
+    #filePreview { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 16px; display: none; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .btn-cancel {
+      flex: 1; padding: 11px; border: 1.5px solid var(--border);
+      border-radius: 8px; background: none; font-family: inherit;
+      font-size: 0.88rem; font-weight: 600; color: var(--text-muted); cursor: pointer;
+    }
+    .btn-cancel:hover { border-color: var(--text-muted); }
+    .upload-progress { display: none; text-align: center; padding: 12px 0; font-size: 0.85rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ══ LOGIN ══ -->
+  <div class="login-wrap" id="loginWrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="icon">N</div>
+        <div>
+          <span>NayePankh Foundation</span>
+          <small>Admin Portal</small>
+        </div>
+      </div>
+      <h1>Welcome back</h1>
+      <p>Sign in to access the admin dashboard</p>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="admin@nayepankh.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" id="loginBtn">Sign In</button>
+      <p class="login-error" id="loginError">Invalid email or password</p>
+    </div>
+  </div>
+
+  <!-- ══ DASHBOARD ══ -->
+  <div class="dashboard" id="dashboard">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="icon">
+            <img src="../images/logo.jpg" style="height:40px;width:auto;object-fit:contain;">
+        </div>
+        <div>
+          <span>NayePankh Admin</span>
+          <small id="adminEmail" style="display:block;color:var(--text-muted);font-size:0.72rem;"></small>
+        </div>
+      </div>
+      <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+
+    <div class="dash-body">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="gallery"><i class="fas fa-images"></i> Gallery</button>
+        <button class="tab-btn" data-tab="donations"><i class="fas fa-heart"></i> Donations</button>
+        <button class="tab-btn" data-tab="volunteers"><i class="fas fa-users"></i> Volunteers</button>
+      </div>
+
+      <!-- ── Gallery Tab ── -->
+      <div class="tab-panel active" id="tab-gallery">
+        <div class="section-header">
+          <h2>Impact Gallery</h2>
+          <button class="btn-action" id="openUpload"><i class="fas fa-plus"></i> Upload Image</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="empty-state" style="grid-column:1/-1">
+            <i class="fas fa-images"></i>
+            <p>No images yet. Upload your first one.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Donations Tab ── -->
+      <div class="tab-panel" id="tab-donations">
+        <div class="stats-row" id="donationStats">
+          <div class="stat-card">
+            <div class="label">Total Donations</div>
+            <div class="value" id="statTotal">—</div>
+            <div class="sub">all time</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Total Amount</div>
+            <div class="value" id="statAmount">—</div>
+            <div class="sub">INR collected</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Monthly Donors</div>
+            <div class="value" id="statMonthly">—</div>
+            <div class="sub">recurring</div>
+          </div>
+        </div>
+        <div class="section-header"><h2>All Donations</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th><th>Email</th><th>Amount</th><th>Type</th><th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="donationsBody">
+              <tr><td colspan="5" class="empty-state"><i class="fas fa-heart"></i>No donations yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    <!-- ── Volunteers Tab ── -->
+    <div class="tab-panel" id="tab-volunteers">
+    <div class="stats-row" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="stat-card">
+        <div class="label">Total Applications</div>
+        <div class="value" id="volunteerCount">—</div>
+        <div class="sub">all time</div>
+        </div>
+        <div class="stat-card">
+        <div class="label">Recent Applications</div>
+        <div class="value" id="recentVolunteerCount">—</div>
+        <div class="sub">last 30 days</div>
+        </div>
+    </div>
+    <div class="section-header"><h2>Volunteer Applications</h2></div>
+    <div class="table-wrap">
+        <table>
+        <thead>
+            <tr>
+            <th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Position</th><th>Applied</th>
+            </tr>
+        </thead>
+        <tbody id="volunteersBody">
+            <tr><td colspan="6" class="empty-state"><i class="fas fa-users"></i>No applications yet</td></tr>
+        </tbody>
+        </table>
+    </div>
+    </div>
+
+  <!-- ══ UPLOAD MODAL ══ -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal">
+      <h3>Upload Image</h3>
+      <div class="upload-zone" id="uploadZone">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>Drop image here or <span>browse</span></p> 
+        <small style="display:block;color:var(--text-muted);margin-top:8px;font-size:0.75rem;">
+            Max size: 10MB • Supported: JPG, PNG, GIF, WebP
+        </small>
+      </div>
+      <input type="file" id="fileInput" accept="image/*">
+      <img id="filePreview" alt="preview">
+      <div class="field">
+        <label>Caption</label>
+        <input type="text" id="imgCaption" placeholder="e.g. Education drive, Kanpur 2024">
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <input type="text" id="imgCategory" placeholder="e.g. education, health, food">
+      </div>
+      <div class="upload-progress" id="uploadProgress"><i class="fas fa-spinner fa-spin"></i> Uploading...</div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeUpload">Cancel</button>
+        <button class="btn-action" id="submitUpload" style="flex:1"><i class="fas fa-upload"></i> Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = window.location.hostname === 'localhost' ? 'http://localhost:3000/api' : '/api';
+    let token = localStorage.getItem('np-admin-token');
+
+    // ── Init ──
+    if (token) showDashboard();
+
+    // ── Login ──
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const errEl = document.getElementById('loginError');
+      errEl.style.display = 'none';
+
+      try {
+        const res = await fetch(`${API}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        token = data.token;
+        localStorage.setItem('np-admin-token', token);
+        showDashboard();
+      } catch (err) {
+        errEl.style.display = 'block';
+      }
+    });
+
+    // Enter key on login
+    document.getElementById('loginPassword').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('loginBtn').click();
+    });
+
+    // ── Logout ──
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('np-admin-token');
+      token = null;
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('loginWrap').style.display = 'flex';
+    });
+
+    // ── Show dashboard ──
+    function showDashboard() {
+      document.getElementById('loginWrap').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        document.getElementById('adminEmail').textContent = payload.email;
+      } catch {}
+      loadGallery();
+      loadDonations();
+      loadVolunteers();
+    }
+
+    // ── Tabs ──
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    // ── Load Gallery ──
+    async function loadGallery() {
+      const res = await fetch(`${API}/gallery`);
+      const images = await res.json();
+      const grid = document.getElementById('galleryGrid');
+      if (!images.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fas fa-images"></i><p>No images yet.</p></div>`;
+        return;
+      }
+      grid.innerHTML = images.map(img => `
+        <div class="gallery-item">
+          <img src="${img.url}" alt="${img.caption}">
+          <button type="button" class="btn-delete" onclick="deleteImage(${img.id})"><i class="fas fa-trash"></i></button>
+          <div class="gallery-item-info">
+            <p>${img.caption || 'No caption'}</p>
+            <span>${img.category}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ── Delete image ──
+    async function deleteImage(id) {
+    if (!id) {
+        alert('Invalid image ID');
+        return;
+    }
+    
+    if (!confirm('Delete this image?')) return;
+    
+    try {
+        const response = await fetch(`${API}/gallery/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+        });
+        
+        if (response.ok) {
+        alert('✅ Image deleted successfully!');
+        loadGallery();
+        } else {
+        const data = await response.json();
+        alert('❌ Failed to delete: ' + (data.error || 'Unknown error'));
+        }
+    } catch (error) {
+        console.error('Delete error:', error);
+        alert('❌ Network error. Please try again.');
+    }
+    }
+
+    // ── Load Donations ──
+    async function loadDonations() {
+      const res = await fetch(`${API}/donations`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const rows = await res.json();
+      document.getElementById('statTotal').textContent = rows.length;
+      const total = rows.reduce((s, r) => s + Number(r.amount), 0);
+      document.getElementById('statAmount').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('statMonthly').textContent = rows.filter(r => r.type === 'monthly').length;
+
+      const body = document.getElementById('donationsBody');
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="5" class="empty-state">No donations yet</td></tr>`;
+        return;
+      }
+      body.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.name || '—'}</td>
+          <td>${r.email || '—'}</td>
+          <td style="font-weight:700;color:var(--accent)">₹${Number(r.amount).toLocaleString('en-IN')}</td>
+          <td><span class="badge ${r.type === 'monthly' ? 'badge-blue' : 'badge-green'}">${r.type}</span></td>
+          <td>${new Date(r.donated_at).toLocaleDateString('en-IN')}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ── Load Volunteers ──
+    async function loadVolunteers() {
+    const body = document.getElementById('volunteersBody');
+    
+    try {
+        const res = await fetch(`${API}/volunteers`, {
+        headers: { 
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+        }
+        });
+        
+        if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        
+        const rows = await res.json();
+        
+        // Update stats
+        document.getElementById('volunteerCount').textContent = rows.length || 0;
+        const recent = rows.filter(r => {
+        const date = new Date(r.applied_at);
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+        return date >= thirtyDaysAgo;
+        });
+        document.getElementById('recentVolunteerCount').textContent = recent.length || 0;
+        
+        if (!rows || !rows.length) {
+        body.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-users"></i>No applications yet</td></tr>`;
+        return;
+        }
+        
+        body.innerHTML = rows.map(r => `
+        <tr>
+            <td><strong>${r.name || '—'}</strong></td>
+            <td>${r.email || '—'}</td>
+            <td>${r.phone || '—'}</td>
+            <td>${r.city || '—'}</td>
+            <td><span class="badge badge-orange">${r.position || '—'}</span></td>
+            <td>${r.applied_at ? new Date(r.applied_at).toLocaleDateString('en-IN', { 
+            day: '2-digit', 
+            month: 'short', 
+            year: 'numeric' 
+            }) : '—'}</td>
+        </tr>
+        `).join('');
+        
+        console.log(`✅ Loaded ${rows.length} volunteer applications`);
+        
+    } catch (error) {
+        console.error('Volunteers fetch error:', error);
+        body.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-exclamation-circle"></i>Failed to load applications</td></tr>`;
+    }
+    }
+
+    // ── Compress image for 10MB Cloudinary limit ──
+    function compressImage(file, maxSizeMB = 9, quality = 0.85) {
+    return new Promise((resolve, reject) => {
+        // Check if file is already under limit
+        if (file.size <= maxSizeMB * 1024 * 1024) {
+        console.log(`✅ File already under ${maxSizeMB}MB: ${(file.size / 1024 / 1024).toFixed(2)}MB`);
+        resolve(file);
+        return;
+        }
+
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (e) => {
+        const img = new Image();
+        img.src = e.target.result;
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            // If image is very large, resize it aggressively
+            const maxDimension = 1200;
+            if (width > maxDimension || height > maxDimension) {
+            if (width > height) {
+                height = (maxDimension / width) * height;
+                width = maxDimension;
+            } else {
+                width = (maxDimension / height) * width;
+                height = maxDimension;
+            }
+            }
+
+            canvas.width = Math.round(width);
+            canvas.height = Math.round(height);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            // Start with given quality and reduce if needed
+            let currentQuality = quality;
+            let attempts = 0;
+            const maxAttempts = 10;
+
+            function tryCompress() {
+            canvas.toBlob((blob) => {
+                if (!blob) {
+                reject(new Error('Compression failed'));
+                return;
+                }
+
+                const sizeMB = blob.size / 1024 / 1024;
+                console.log(`📊 Attempt ${attempts + 1}: ${sizeMB.toFixed(2)}MB (quality: ${currentQuality})`);
+
+                // If under limit or too many attempts, use this blob
+                if (sizeMB <= maxSizeMB || attempts >= maxAttempts) {
+                const compressedFile = new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { 
+                    type: 'image/jpeg'
+                });
+                console.log(`✅ Final size: ${(compressedFile.size / 1024 / 1024).toFixed(2)}MB`);
+                resolve(compressedFile);
+                } else {
+                // Reduce quality and try again
+                currentQuality = Math.max(0.1, currentQuality - 0.08);
+                attempts++;
+                tryCompress();
+                }
+            }, 'image/jpeg', currentQuality);
+            }
+
+            tryCompress();
+        };
+        img.onerror = () => reject(new Error('Failed to load image'));
+        };
+        reader.onerror = () => reject(new Error('Failed to read file'));
+    });
+    }
+
+    // ── Upload Modal ──
+    const modal = document.getElementById('uploadModal');
+    document.getElementById('openUpload').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeUpload').addEventListener('click', () => modal.classList.remove('open'));
+
+    const uploadZone = document.getElementById('uploadZone');
+    const fileInput = document.getElementById('fileInput');
+    const filePreview = document.getElementById('filePreview');
+
+    uploadZone.addEventListener('click', () => fileInput.click());
+    uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.style.borderColor = 'var(--accent)'; });
+    uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor = 'var(--border)'; });
+    uploadZone.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadZone.style.borderColor = 'var(--border)';
+      fileInput.files = e.dataTransfer.files;
+      showPreview(fileInput.files[0]);
+    });
+
+    fileInput.addEventListener('change', () => showPreview(fileInput.files[0]));
+
+    function showPreview(file) {
+      if (!file) return;
+      filePreview.src = URL.createObjectURL(file);
+      filePreview.style.display = 'block';
+      uploadZone.style.display = 'none';
+    }
+
+    // ── Upload with 10MB limit ──
+    document.getElementById('submitUpload').addEventListener('click', async () => {
+    const file = fileInput.files[0];
+    if (!file) return alert('Please select an image first.');
+    
+    const progress = document.getElementById('uploadProgress');
+    progress.style.display = 'block';
+    progress.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking image...';
+    document.getElementById('submitUpload').disabled = true;
+
+    try {
+        // Show original size
+        console.log(`📸 Original: ${(file.size / 1024 / 1024).toFixed(2)}MB`);
+        
+        // Compress to under 9MB (leaving 1MB buffer for Cloudinary)
+        const compressedFile = await compressImage(file, 9, 0.85);
+        
+        progress.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+        const caption = document.getElementById('imgCaption').value;
+        const category = document.getElementById('imgCategory').value || 'impact';
+
+        const formData = new FormData();
+        formData.append('image', compressedFile);
+        formData.append('caption', caption);
+        formData.append('category', category);
+
+        const res = await fetch(`${API}/gallery`, {
+        method: 'POST',
+        headers: { 
+            'Authorization': `Bearer ${token}`
+        },
+        body: formData
+        });
+        
+        const data = await res.json();
+        
+        if (!res.ok) {
+        throw new Error(data.error || 'Upload failed');
+        }
+        
+        modal.classList.remove('open');
+        filePreview.style.display = 'none';
+        uploadZone.style.display = 'block';
+        fileInput.value = '';
+        document.getElementById('imgCaption').value = '';
+        document.getElementById('imgCategory').value = '';
+        loadGallery();
+        alert('✅ Image uploaded successfully!');
+        
+    } catch (err) {
+        console.error('Upload error:', err);
+        alert('❌ Upload failed: ' + err.message);
+    } finally {
+        progress.style.display = 'none';
+        progress.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+        document.getElementById('submitUpload').disabled = false;
+    }
+    });
+    
+    // ── Auto-refresh data ──
+    let refreshInterval;
+
+    function startAutoRefresh() {
+    if (refreshInterval) clearInterval(refreshInterval);
+    refreshInterval = setInterval(() => {
+        if (token) {
+        console.log('🔄 Auto-refreshing data...');
+        loadGallery();
+        loadDonations();
+        loadVolunteers();
+        }
+    }, 30000); // Refresh every 30 seconds
+    }
+
+    function stopAutoRefresh() {
+    if (refreshInterval) {
+        clearInterval(refreshInterval);
+        refreshInterval = null;
+    }
+    }
+
+    // Add to logout
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('np-admin-token');
+    token = null;
+    stopAutoRefresh(); // Stop auto-refresh
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('loginWrap').style.display = 'flex';
+    });
+  </script>
+</body>
+</html>
