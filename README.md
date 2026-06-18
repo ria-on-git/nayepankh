@@ -1,48 +1,42 @@
 # NayePankh Foundation Website - Redesign
 
-[![Made with Love](https://img.shields.io/badge/Made%20with-❤️-red.svg)](https://nayepankh.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+A modern, full-stack website for NayePankh Foundation, an Indian student-led NGO. Built with **Node.js, Express, PostgreSQL, and Groq AI** to deliver a seamless donation, volunteer management experience for the admin and allow users to navigate the website with ease.
 
-A modern, full-stack website for NayePankh Foundation — one of India's largest student-led NGOs. Built with **Node.js, Express, PostgreSQL, and Groq AI** to deliver a seamless donation and volunteer management experience.
-
-## 🌐 Live Demo
-
-- **Homepage:** [https://nayepankh.com](https://nayepankh.com)
-- **Donate:** [https://nayepankh.com/donate](https://nayepankh.com/donate)
-- **Admin Dashboard:** [https://nayepankh.com/admin](https://nayepankh.com/admin)
+- **Current Official Website:** [https://nayepankh.com](https://nayepankh.com)
 
 ---
 
 ## 🚀 Features
 
 ### 🎨 UI/UX Improvements
-- **Instant Content Visibility** — Content loads immediately above the fold (no 3-scroll delay)
-- **Dark Mode** — System-aware dark/light theme with persistent preference
-- **Responsive Design** — Fully responsive across all devices (mobile, tablet, desktop)
-- **Scroll Animations** — Smooth reveal animations for engaging user experience
-- **Animated Stats Counter** — Live counters for impact metrics
-- **Lightbox Gallery** — Click-to-zoom for certificates and media coverage
-- **Trust Badges** — 80G, 12A, and UP Govt. registration badges prominently displayed
-- **Floating Action Buttons** — Chatbot & dark mode toggle with consistent sizing
-
+- I noticed that in a few places, important content was visible only after scrolling down.
+  - for e.g: on the homepage itself, the name isnt clearly visible and the background image makes the content quite unreadable.
+  - another e.g: i noticed that when we go to the donate page, it is only on the third scroll that the user finally reaches the actual donate button which takes away from the user experience. in addition to that, the founder's letter, though extremely heart-touching, appears as a long paragraph that users do not tend to entirely read.
+  - therefore, i resorted to using a lighter background for the main page, clearly highlighting the name of the foundation clearly along with important tags for the certifications while for the donate page, i created a form that gives the user options for donation while specifying what that impact that donation has. i, also, shortened the founder's note to a much more concise paragrapgh that is more attention-friendly for users, neither taking up too much space nor time for them to read.
+- continuing the attention-friendliness, i also noticed that the activities, the impacts of the foundation were specified in the form of large paragraphs on the main page, which makes it difficult for users to actually absorb the main points from.
+  - so i divided the main page into sections, one of which is "ABOUT US" which has multiple focus cards that highlight the different activities undertaken by the foundation.
+- another feature that i noticed when i first went through the website, was how there were tabs for media coverage and certificates that displayed awkwardly large images. While I can understand that it could be for better visibility, that is not efficient use of space.
+  - instead, i made sections on the same page for everything including the certificates and media, where all images are displayed in a clear format, that the user can click on to zoom in, if they wish to see it more closely.
+  - important sections are also mentioned in the navbar, making sure that they are still clearly visible and easily navigable through a click on the navbar. 
+- i also integrated a light and a dark mode which is easily accesible through a floating button on the bottom right corner of the screen.
+- the chatbot is also placed just above the mode toggle button which is clearly visible and easily accessible to the user.
+- responsive across all devices with smooth animations that are not overstimulating.
+  
 ### 🤖 AI-Powered Chatbot
-- **Groq AI Integration** — Lightning-fast responses (500-700 tokens/sec)
-- **Context-Aware** — Knows the user is already on the website (no "visit our website" responses)
-- **Smart Fallback** — Rule-based responses when AI quota is exceeded
-- **Related Topics** — Automatically suggests follow-up questions
-- **No Markdown** — Clean, plain text responses with emojis
+- groq ai (llama=3.3-70b-versatile)is used which is extremely fast (500-700 tokens)
+- it answers questions relevant to the foundation, in a friendly manner and based on facts about the foundation.
+- i have also made sure it answers indirect but still relevant questions such as "what is the 80G certificate?" which is soemthing i did not know of before i read it on the website. in a test run, i asked it "what is my favourite animal?" from which it redirected me to the foundation's work towards animal welfare. so, it doesn't stray from the main topic but still engages the user and answers the question. 
 
 ### 🖥️ Backend Features
-- **Secure Authentication** — JWT-based admin authentication with rate limiting
-- **Donation Tracking** — Record and manage donations with tax-exempt status (80G)
-- **Volunteer Management** — Registration and admin dashboard for volunteer applications
-- **Image Gallery** — Cloudinary-powered image upload with base64 fallback
-- **PostgreSQL Database** — NeonDB integration with SSL support
-- **RESTful API** — Clean, well-structured API endpoints
-- **Rate Limiting** — Prevents abuse on login endpoints
+- JWT-based admin authentication with rate limiting
+- i incorporated an admin dashboard that where any applications made, to join the foundation are reflected along with donations with its details.
+- Cloudinary-powered image upload with base64 fallback allowing admins to upload pictures relevant to the activities done by the foundation (can be viewed by users, on the main page under the impacts gallery)
+- NeonDB integration with SSL support
+- well-structured api endpoints
+- Rate Limiting prevents abuse on login endpoints
 
 ### 📊 Admin Dashboard
-- **Gallery Management** — Upload, view, and delete impact images
+- **Gallery Management** — Upload, view, and delete images
 - **Donation Analytics** — View total donations, amount collected, and monthly donors
 - **Volunteer Applications** — Review and manage volunteer registrations
 - **Auto-Refresh** — Real-time data updates every 30 seconds
@@ -53,9 +47,9 @@ A modern, full-stack website for NayePankh Foundation — one of India's largest
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **HTML5** — Semantic markup
-- **CSS3** — Custom properties, flexbox, grid
-- **JavaScript (ES6+)** — Vanilla JS with modules
+- **HTML**
+- **CSS**
+- **Vanilla JS**
 - **Font Awesome** — Icon library
 - **Google Fonts** — Inter & Playfair Display
 
@@ -71,7 +65,7 @@ A modern, full-stack website for NayePankh Foundation — one of India's largest
 ### AI & Integrations
 - **Groq AI** — Chatbot responses (`llama-3.3-70b-versatile`)
 - **Google Gemini** — Alternative AI provider (fallback)
-- **Razorpay** — Payment gateway (placeholder)
+- **Razorpay** — Payment gateway (placeholder) ```is used in the current website and can be integrated with this version```
 
 ---
 
@@ -143,33 +137,6 @@ npm start
 # http://localhost:3000
 ```
 
-### Environment Variables
-
-```env
-# Server
-PORT=3000
-NODE_ENV=development
-
-# Database (NeonDB)
-DATABASE_URL=postgresql://username:password@host/database
-
-# JWT
-JWT_SECRET=your-secret-key
-
-# Cloudinary (optional)
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-
-# Groq AI
-GROQ_API_KEY=your_groq_api_key
-
-# Google Gemini (fallback)
-GEMINI_API_KEY=your_gemini_api_key
-```
-
----
-
 ## 🎯 Improvements Over Original Website
 
 ### UI/UX Improvements
@@ -180,10 +147,8 @@ GEMINI_API_KEY=your_gemini_api_key
 | **Information Display** | Two long paragraphs | Bullet points with icons |
 | **Certificates** | 3 certificates not fully visible, blue outline | Horizontal scroll + click-to-zoom lightbox |
 | **Media Coverage** | Newspaper collage (unreadable) | Gallery layout with click-to-zoom |
-| **Donate Page** | Donate button after photos, founder letter below | Donate button at top, collapsible founder letter |
 | **Navigation** | Basic | Active link highlighting, mobile hamburger menu |
 | **Dark Mode** | Not available | System-aware dark/light mode |
-| **Animations** | Delayed content animations | Smooth scroll-reveal, animated counters |
 | **Trust Signals** | Text only | Visual badges (80G, 12A, UP Govt.) |
 
 ### Frontend Improvements
@@ -221,29 +186,6 @@ GEMINI_API_KEY=your_gemini_api_key
 
 ---
 
-## 🧪 Testing
-
-### Test API Endpoints
-
-```bash
-# Health check
-curl http://localhost:3000/api/health
-
-# Login (admin)
-curl -X POST http://localhost:3000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"admin@nayepankh.com","password":"admin123"}'
-
-# Get donations (requires token)
-curl -X GET http://localhost:3000/api/donations \
-  -H "Authorization: Bearer YOUR_TOKEN"
-
-# Chatbot
-curl -X POST http://localhost:3000/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"message":"How can I donate?"}'
-```
-
 ### Test Admin Dashboard
 
 1. Go to `http://localhost:3000/admin`
@@ -257,92 +199,6 @@ curl -X POST http://localhost:3000/api/chat \
 - [ ] Payment gateway integration (Razorpay/Stripe)
 - [ ] Email notifications for donors and volunteers
 - [ ] Volunteer scheduling and task assignment
-- [ ] Donation receipts and 80G certificates
-- [ ] Social media integration
 - [ ] Multi-language support
-- [ ] Mobile app (React Native)
 
----
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- **Prashant Shukla** — Founder, NayePankh Foundation
-- **NayePankh Team** — For their vision and mission
-- **All Volunteers** — Making a difference every day
-
----
-
-## 📞 Contact
-
-- **Email:** contact@nayepankh.com
-- **Phone:** +91 8318500748
-- **Website:** [https://nayepankh.com](https://nayepankh.com)
-- **Instagram:** [@nayepankhfoundation](https://instagram.com/nayepankhfoundation)
-- **LinkedIn:** [NayePankh](https://linkedin.com/company/nayepankh)
-
----
-
-Made with ❤️ for a better India
-```
-
----
-
-## 🎨 **Bonus: Add a `.env.example` File**
-
-Create this file for others to copy:
-
-```env
-# Server
-PORT=3000
-NODE_ENV=development
-
-# Database (NeonDB)
-DATABASE_URL=postgresql://username:password@host/database
-
-# JWT
-JWT_SECRET=your-secret-key-change-this
-
-# Cloudinary (optional)
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-
-# Groq AI
-GROQ_API_KEY=
-
-# Google Gemini (fallback)
-GEMINI_API_KEY=
-```
-
----
-
-## 📊 **README Comparison Table**
-
-| Section | What It Covers |
-|---------|----------------|
-| **Features** | All UI/UX, AI, and backend features |
-| **Tech Stack** | Complete list of technologies used |
-| **Improvements** | Before/after comparison table |
-| **API Testing** | Curl commands for testing |
-| **Setup** | Step-by-step installation guide |
-| **Roadmap** | Future features |
-
----
-
-This README should make your project stand out for the internship! 🚀
